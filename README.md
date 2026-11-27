@@ -2,31 +2,24 @@
 
 Official download and landing page for the **WhisperChat** Android application.
 
-Both "Download APK" buttons link to `/download`, which is served by the Netlify Edge
-Function in `netlify/edge-functions/download.ts`. It streams
-`whisper-chat.apk` from the private GitHub release with
-`Content-Disposition: attachment`, so the file downloads directly and visitors are
-never sent to a GitHub page.
+APK (public release): [https://github.com/bytecraft46/whisperchat-webpage/releases/download/v2.0.41/whisper-chat.apk](https://github.com/bytecraft46/whisperchat-webpage/releases/download/v2.0.41/whisper-chat.apk)
 
-### Required environment variable
+Both "Download APK" buttons link to that URL. GitHub serves release assets with
+`Content-Disposition: attachment`, so clicking downloads the file directly and the
+visitor never lands on a GitHub page.
 
-Set `GITHUB_ASSET_TOKEN` in Netlify (Site configuration → Environment variables):
-
-a fine-grained GitHub personal access token with **Contents: read** permission on
-`bytecraft46/whisperchat-auth`. Without it, `/download` returns `503`.
-
-To ship a new release, update `APK_URL` in `netlify/edge-functions/download.ts`.
+To ship a new build, upload the APK to a release in this repository and update the
+URL in both buttons in `index.html`.
 
 ## Project Structure
 
 ```text
-├── index.html                 # Main HTML markup
-├── style.css                  # CSS styles and responsive design
-├── main.js                    # Dynamic copyright year & scroll reveal animations
-├── netlify.toml               # Netlify build settings
-├── netlify/edge-functions/    # /download direct APK download route
-├── package.json               # Project dependencies and Vite build scripts
-└── README.md                  # Documentation
+├── index.html       # Main HTML markup
+├── style.css        # CSS styles and responsive design
+├── main.js          # Dynamic copyright year & scroll reveal animations
+├── netlify.toml     # Netlify build settings
+├── package.json     # Project dependencies and Vite build scripts
+└── README.md        # Documentation
 ```
 
 ## Getting Started
@@ -44,7 +37,5 @@ npm run dev
 ```bash
 npm run build
 ```
-This produces optimized production assets in the `dist` folder ready to deploy to Netlify.
-
-Note: the `/download` route only exists on Netlify (edge function). When opening
-`index.html` locally or running `npm run dev`, that button has no file to serve.
+This produces optimized production assets in the `dist` folder ready to deploy to
+Netlify, Vercel, or GitHub Pages.
